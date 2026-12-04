@@ -160,8 +160,15 @@ def convert_project_to(p: Project, out_dir: str, target: str = "fastapi", fastap
     reqs = V.requirements(p.kind, ver, "\n".join(code_all))
     with open(os.path.join(out_dir, "requirements.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(reqs) + "\n")
+    entry = "main.py" if p.kind == "django" else p.entry
+    unsafe = apply_safety(out_dir, entry)
+    warns += unsafe
     rp = os.path.join(out_dir, "CONVERSION_REPORT.md")
     with open(rp, "a", encoding="utf-8", newline="\n") as fh:
+        if unsafe:
+            fh.write("\n## Safety\n\n- %s\n" % unsafe[0])
+        else:
+            fh.write("\n## Safety\n\n- Request bodies are limited to 64 KiB (413); set MAX_BODY to change it. Responses send nosniff.\n")
         fh.write("\n## Versions\n\n- Source (detected): %s\n- Target FastAPI: %s\n" % ("; ".join(V.describe_source(p.detected)) or "unknown", ver))
     if target == "rfastapi":
         apply_rfastapi(p, out_dir)
@@ -182,6 +189,7 @@ def _project_sources(p: Project) -> List[str]:
 
 
 from .rfastapi_target import apply_rfastapi  # noqa: E402
+from .safety_target import apply_safety  # noqa: E402
 
 
 def _convert_project_to(p: Project, out_dir: str):

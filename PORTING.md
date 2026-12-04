@@ -204,3 +204,15 @@
 ## 2026-12-04 改名の取りこぼしを修正 / Fixed the unfinished rename
 **日本語**: 2026-12-01 の MFastAPI→RFastAPI 改名で、コード側の置き換えが GitHub に入っておらず、`import tofastapi.scan` が失敗していた(`.mfastapi_target` が無い)。コードを `rfastapi` にそろえた(変換先の指定は `--target rfastapi`)。実測(WSL): 試験71件成功。これで `2RFastAPI` の試験の読み込み失敗は解消(手元には RFastAPI が無いため全件の確認は次の CI)。
 **English**: The code side of the 2026-12-01 MFastAPI→RFastAPI rename never reached GitHub, so `import tofastapi.scan` failed (no `.mfastapi_target`). The code now uses `rfastapi` (`--target rfastapi`). Verified on WSL: 71 tests pass. This fixes the import failure in `2RFastAPI`'s tests (RFastAPI is not installed locally, so the full run is left to the next CI).
+
+## 2026-12-05 変換したアプリに本文の上限と nosniff / Body limit and nosniff in converted apps
+
+**日本語**
+- 出力に `fa_safety.py` を足し、入口のアプリを保護する。本文は 64KiB まで(超過は 413、分割送信も同じ)、応答に `nosniff`。大きいアップロードを受けるときは環境変数 `MAX_BODY`(バイト)を設定する。
+- 入口の最上位に `app = FastAPI(...)` が無いとき(関数で作る場合など)は追加せず、警告とレポートで知らせる。
+- 試験: WSL で73件成功。
+
+**English**
+- The output now includes `fa_safety.py` protecting the entry app: request bodies up to 64 KiB (413, chunked too) and `nosniff` on responses. Set `MAX_BODY` (bytes) for larger uploads.
+- When the entry has no top-level `app = FastAPI(...)` (for example a factory), nothing is added and a warning is written to the report.
+- Tests: 73 pass on WSL.
