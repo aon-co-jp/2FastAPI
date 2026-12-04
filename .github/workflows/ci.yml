@@ -15,8 +15,8 @@ jobs:
         python: ["3.10", "3.12", "3.13"]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "${{ matrix.python }}" }
       - run: python -m pip install -e ".[test]" pytest
       - run: python -m pytest -q
@@ -25,8 +25,8 @@ jobs:
     # Ubuntu only (no macOS queue): gates the .deb job
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: python -m pip install -e ".[test]" pytest
       - run: python -m pytest -q
@@ -47,8 +47,8 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: python -m pip install build && python -m build
       - name: sha256 for every asset (used by the startup self-update)
@@ -65,8 +65,8 @@ jobs:
           - { os: windows-11-arm, arch: arm64 }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: python -m pip install pyinstaller libcst .
       - name: build 2FastAPI.exe (GUI + web + CLI in one)
@@ -94,8 +94,8 @@ jobs:
           - { os: ubuntu-24.04-arm, arch: arm64 }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: python -m pip install pyinstaller libcst .
       - name: build the 2fastapi binary
@@ -122,8 +122,8 @@ jobs:
           - { os: macos-latest, arch: arm64 }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: python -m pip install pyinstaller libcst .
       - name: build the 2fastapi binary
