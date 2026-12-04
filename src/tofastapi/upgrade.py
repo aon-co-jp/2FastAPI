@@ -19,7 +19,7 @@ import urllib.request
 
 DEFAULT_PACKAGES = [
     "flask", "django", "fastapi", "starlette", "djangorestframework", "flask-sqlalchemy", "sqlalchemy",
-    "marshmallow", "flask-jwt-extended", "pydantic", "uvicorn", "mfastapi",
+    "marshmallow", "flask-jwt-extended", "pydantic", "uvicorn", "rfastapi",
 ]
 DEFAULT_INDEX = "https://pypi.org/simple/"
 SKIP_DIRS = {".git", ".hg", ".venv", "venv", "env", "node_modules", "__pycache__", ".tox", ".mypy_cache", ".pytest_cache", "site-packages"}

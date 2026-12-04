@@ -40,7 +40,7 @@ def install_shortcut() -> List[str]:
         "$s=New-Object -ComObject WScript.Shell;"
         "$d=[Environment]::GetFolderPath('Desktop');$m=Join-Path ([Environment]::GetFolderPath('Programs')) '2FastAPI.lnk';"
         "foreach($p in @((Join-Path $d '2FastAPI.lnk'),$m)){$l=$s.CreateShortcut($p);$l.TargetPath='%s';$l.Arguments='%s';"
-        "$l.Description='2FastAPI - Flask/Django to FastAPI/MFastAPI';%s$l.Save();Write-Output $p}"
+        "$l.Description='2FastAPI - Flask/Django to FastAPI/RFastAPI';%s$l.Save();Write-Output $p}"
     ) % (target.replace("'", "''"), args, ("$l.IconLocation='%s';" % icon.replace("'", "''")) if icon else "")
     out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True)
     made = [x.strip() for x in out.stdout.splitlines() if x.strip()]
@@ -145,7 +145,7 @@ def main(selftest: bool = False, install_shortcut: bool = False) -> int:  # noqa
             folder_row("dst")
             ttk.Label(body, text=T("q_target")).pack(anchor=anchor(), pady=(16, 4))
             ttk.Radiobutton(body, text=T("t_fastapi"), variable=state["target"], value="fastapi").pack(anchor=anchor())
-            ttk.Radiobutton(body, text=T("t_mfastapi"), variable=state["target"], value="mfastapi").pack(anchor=anchor())
+            ttk.Radiobutton(body, text=T("t_rfastapi"), variable=state["target"], value="rfastapi").pack(anchor=anchor())
             ttk.Button(nav, text=T("back"), command=lambda: goto(1)).pack(side="left")
             ttk.Button(nav, text=T("convert"), command=go_convert).pack(side="right")
         else:

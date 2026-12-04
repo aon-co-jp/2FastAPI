@@ -46,7 +46,7 @@ function picker(key){const box=document.createElement("div");box.className="card
 function render(){document.documentElement.dir=LANGS.find(x=>x[0]===L)[2];$("lbl").textContent=t("language");const v=$("view"),nav=$("nav");v.innerHTML="";nav.innerHTML="";const q=x=>{const d=document.createElement("div");d.className="q";d.textContent=x;v.appendChild(d)};
  if(page===0){q(t("q_src"));v.appendChild(picker("src"));nav.append(document.createElement("span"),btn(t("next"),"p",scan))}
  else if(page===1){q(projects.length?t("found",{n:projects.length}):t("none"));projects.forEach((p,i)=>{const l=document.createElement("label");l.innerHTML='<input type="checkbox" '+(picked[i]?"checked":"")+'> '+esc(p.name)+" ["+esc(p.kind)+"] ~"+p.routes+" routes "+esc(p.path);l.firstChild.onchange=e=>picked[i]=e.target.checked;v.appendChild(l)});nav.append(btn(t("back"),"",()=>{page=0;render()}),projects.length?btn(t("next"),"p",()=>{if(!picked.some(Boolean)){alert(t("nosel"));return}if(!dst)dst=src.replace(/[\\/]+$/,"")+"-fastapi";page=2;render()}):document.createElement("span"))}
- else if(page===2){q(t("q_dst"));v.appendChild(picker("dst"));const h=document.createElement("div");h.className="q";h.textContent=t("q_target");v.appendChild(h);[["fastapi","t_fastapi"],["mfastapi","t_mfastapi"]].forEach(([val,k])=>{const l=document.createElement("label");l.innerHTML='<input type="radio" name="tg" '+(target===val?"checked":"")+'> '+esc(t(k));l.firstChild.onchange=()=>target=val;v.appendChild(l)});nav.append(btn(t("back"),"",()=>{page=1;render()}),btn(t("convert"),"p",convert))}
+ else if(page===2){q(t("q_dst"));v.appendChild(picker("dst"));const h=document.createElement("div");h.className="q";h.textContent=t("q_target");v.appendChild(h);[["fastapi","t_fastapi"],["rfastapi","t_rfastapi"]].forEach(([val,k])=>{const l=document.createElement("label");l.innerHTML='<input type="radio" name="tg" '+(target===val?"checked":"")+'> '+esc(t(k));l.firstChild.onchange=()=>target=val;v.appendChild(l)});nav.append(btn(t("back"),"",()=>{page=1;render()}),btn(t("convert"),"p",convert))}
  else{q(res.err?t("err")+": "+res.err:t("done",{n:res.n,w:res.w}));nav.append(document.createElement("span"),btn(t("close"),"p",()=>{page=0;render()}))}}
 async function scan(){if(!src){alert(t("q_src"));return}try{const j=await rpc("Scan",{path:src});projects=j.projects;picked=projects.map(()=>true);dst="";page=1;render()}catch(e){alert(e.message)}}
 async function convert(){if(!dst){alert(t("nodst"));return}try{res=await rpc("Convert",{path:src,dest:dst,target,names:projects.filter((p,i)=>picked[i]).map(p=>p.path)})}catch(e){res={n:0,w:0,err:e.message}}page=3;render()}
@@ -123,7 +123,7 @@ class _Handler(BaseHTTPRequestHandler):
                 if not os.path.isdir(src) or not dst or dst == src:
                     return self._json(400, {"code": "invalid_argument", "message": "bad source or destination"})
                 want = {os.path.abspath(x) for x in req.get("names") or []}
-                target = "mfastapi" if req.get("target") == "mfastapi" else "fastapi"
+                target = "rfastapi" if req.get("target") == "rfastapi" else "fastapi"
                 chosen = [p for p in scan(src) if os.path.abspath(p.path) in want]
                 nn = ww = 0
                 for p in chosen:

@@ -19,7 +19,7 @@ def test_sha256_text_and_trust():
     assert u.parse_sha256_text("zz") is None and u.parse_sha256_text("") is None
     assert u.is_trusted_url("https://github.com/aon-co-jp/2FastAPI/releases/download/v1/x.whl")
     assert not u.is_trusted_url("https://evil.example/aon-co-jp/2FastAPI/releases/download/v1/x.whl")
-    assert not u.is_trusted_url("https://github.com/other/MFastAPI/releases/download/v1/x.whl")
+    assert not u.is_trusted_url("https://github.com/other/RFastAPI/releases/download/v1/x.whl")
 
 
 def test_disabled_under_pytest_and_env(monkeypatch):

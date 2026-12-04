@@ -22,7 +22,7 @@ def main(argv=None) -> int:
     from ._autoupdate import maybe_start
 
     maybe_start()  # 起動時の自動バージョンアップ(24時間に1回、切り離して確認。TOFASTAPI_NO_UPDATE=1 で停止)
-    ap = argparse.ArgumentParser(prog="2fastapi", description="Convert Flask / Django code to FastAPI (MFastAPI compatible).")
+    ap = argparse.ArgumentParser(prog="2fastapi", description="Convert Flask / Django code to FastAPI (RFastAPI compatible).")
     ap.add_argument("--version", action="version", version="2fastapi " + __version__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("flask", help="convert a Flask module")
@@ -46,7 +46,7 @@ def main(argv=None) -> int:
     c.add_argument("-o", "--output", required=True)
     c.add_argument("--json", action="store_true")
     c.add_argument("--fastapi-version", default=None, help="FastAPI version to generate for (default: latest). The source Flask/Django version is detected automatically.")
-    c.add_argument("--target", choices=["fastapi", "mfastapi"], default="fastapi", help="mfastapi also writes run_mfastapi.py and requirements.txt")
+    c.add_argument("--target", choices=["fastapi", "rfastapi"], default="fastapi", help="rfastapi also writes run_rfastapi.py and requirements.txt")
     w = sub.add_parser("web", help="open the browser wizard (served on this PC only)")
     w.add_argument("--no-browser", action="store_true")
     w.add_argument("--port", type=int, default=0)

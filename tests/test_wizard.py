@@ -60,8 +60,8 @@ def test_scan_and_convert(server, tmp_path):
     assert st == 200 and any(p["kind"] == "django" for p in j["projects"])
     dj = [p for p in j["projects"] if p["kind"] == "django"][0]
     out = str(tmp_path / "out")
-    st, r = call(server, "Convert", {"path": os.path.dirname(PROJ), "dest": out, "target": "mfastapi", "names": [dj["path"]]})
+    st, r = call(server, "Convert", {"path": os.path.dirname(PROJ), "dest": out, "target": "rfastapi", "names": [dj["path"]]})
     assert st == 200 and r["n"] == 1, r
-    assert os.path.isfile(os.path.join(out, "run_mfastapi.py"))
-    assert "mfastapi" in open(os.path.join(out, "requirements.txt")).read()
+    assert os.path.isfile(os.path.join(out, "run_rfastapi.py"))
+    assert "rfastapi" in open(os.path.join(out, "requirements.txt")).read()
     assert call(server, "Convert", {"path": PROJ, "dest": PROJ})[0] == 400
