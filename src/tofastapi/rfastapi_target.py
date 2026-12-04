@@ -21,7 +21,7 @@ def apply_rfastapi(p, out_dir: str) -> None:
         "rfastapi.accelerate(app)  # call after all routes are registered\n" % entry,
         "w",
     )
-    _write(os.path.join(out_dir, "requirements.txt"), "fastapi\nuvicorn\nrfastapi\n", "w")
+    _write(os.path.join(out_dir, "requirements.txt"), "fastapi\nuvicorn\nopentelemetry-api!=1.46.0\nrfastapi\n", "w")
     rp = os.path.join(out_dir, "CONVERSION_REPORT.md")
     if os.path.isfile(rp):
         _write(
