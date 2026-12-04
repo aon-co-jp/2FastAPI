@@ -85,7 +85,7 @@ Run 'Create Desktop / Start menu shortcuts / ショートカットを作成' {
     $desk = [Environment]::GetFolderPath('Desktop'); $prog = [Environment]::GetFolderPath('Programs')
     foreach ($d in $desk, $prog) {
         $l = $s.CreateShortcut((Join-Path $d '2FastAPI.lnk')); $l.TargetPath = $vpyw; $l.Arguments = '-m tofastapi gui'
-        $l.IconLocation = $ico; $l.Description = '2FastAPI - Flask/Django to FastAPI/MFastAPI'; $l.Save()
+        $l.IconLocation = $ico; $l.Description = '2FastAPI - Flask/Django to FastAPI/RFastAPI'; $l.Save()
         $w = $s.CreateShortcut((Join-Path $d '2FastAPI (Web).lnk')); $w.TargetPath = $vpyw; $w.Arguments = '-m tofastapi web'
         $w.IconLocation = $ico; $w.Description = '2FastAPI in the browser (this PC only)'; $w.Save()
     }

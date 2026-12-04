@@ -137,7 +137,7 @@ def convert_project_to(p: Project, out_dir: str, target: str = "fastapi", fastap
 
     The source Flask/Django versions are detected automatically (p.detected, shown in CONVERSION_REPORT.md).
     `fastapi_version` selects the FastAPI version to generate for (default: latest).
-    target="mfastapi" additionally writes run_mfastapi.py (mfastapi.accelerate(app)) and requirements.txt.
+    target="rfastapi" additionally writes run_rfastapi.py (rfastapi.accelerate(app)) and requirements.txt.
     """
     from . import versions as V
 
@@ -163,8 +163,8 @@ def convert_project_to(p: Project, out_dir: str, target: str = "fastapi", fastap
     rp = os.path.join(out_dir, "CONVERSION_REPORT.md")
     with open(rp, "a", encoding="utf-8", newline="\n") as fh:
         fh.write("\n## Versions\n\n- Source (detected): %s\n- Target FastAPI: %s\n" % ("; ".join(V.describe_source(p.detected)) or "unknown", ver))
-    if target == "mfastapi":
-        apply_mfastapi(p, out_dir)
+    if target == "rfastapi":
+        apply_rfastapi(p, out_dir)
     return routes, warns
 
 
@@ -181,7 +181,7 @@ def _project_sources(p: Project) -> List[str]:
     return out
 
 
-from .mfastapi_target import apply_mfastapi  # noqa: E402
+from .rfastapi_target import apply_rfastapi  # noqa: E402
 
 
 def _convert_project_to(p: Project, out_dir: str):

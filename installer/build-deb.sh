@@ -20,7 +20,7 @@ Architecture: $ARCH
 Installed-Size: $SIZE
 Maintainer: aon-co-jp <noreply@users.noreply.github.com>
 Homepage: https://github.com/aon-co-jp/2FastAPI
-Description: Convert Flask / Django (DRF) projects to FastAPI (MFastAPI compatible)
+Description: Convert Flask / Django (DRF) projects to FastAPI (RFastAPI compatible)
  Command line build of 2FastAPI, bundled with its own Python runtime.
  Updates are never applied automatically: a newer release is only announced
  on stderr (set TOFASTAPI_NO_UPDATE=1 to silence it); install the new .deb.

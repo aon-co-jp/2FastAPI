@@ -1,4 +1,4 @@
-"""2FastAPI (to FastAPI): convert Flask / Django code to FastAPI-compatible code (MFastAPI compatible)."""
+"""2FastAPI (to FastAPI): convert Flask / Django code to FastAPI-compatible code (RFastAPI compatible)."""
 __version__ = "0.5.4"
 
 
