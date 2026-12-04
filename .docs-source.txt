@@ -1,3 +1,3 @@
 source: aon-co-jp/2FastAPI
-commit: b080a87daf7d467259bc5cc857376b94ececb077
-updated: 2026-11-27T05:55:19Z
+commit: dd6c5e7f164bbf5d014c0d96b664cff4c182c1c6
+updated: 2026-12-04T11:30:46Z
