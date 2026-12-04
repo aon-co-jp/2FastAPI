@@ -216,3 +216,17 @@
 - The output now includes `fa_safety.py` protecting the entry app: request bodies up to 64 KiB (413, chunked too) and `nosniff` on responses. Set `MAX_BODY` (bytes) for larger uploads.
 - When the entry has no top-level `app = FastAPI(...)` (for example a factory), nothing is added and a warning is written to the report.
 - Tests: 73 pass on WSL.
+
+## 2026-12-05 opentelemetry-api 1.46.0 を除外 / Exclude opentelemetry-api 1.46.0
+
+**日本語**
+- 症状: 最新を入れると FastAPI のアプリが全リクエストで 500(`TypeError: get_logger() takes 1 positional argument ...`)。
+- 確認(WSL): fastapi 0.165.1 は opentelemetry-api 1.46.0 で失敗し、1.45.0 では 200。
+- 対応: 生成する `requirements.txt` と CI の `pip install` に `opentelemetry-api!=1.46.0` を足した。この版だけを除くので、直った後の版はそのまま入る。
+- すでに生成したアプリは、この1行を自分で足してください。
+
+**English**
+- Symptom: with the latest packages every request to a FastAPI app returned 500 (`TypeError: get_logger() takes 1 positional argument ...`).
+- Verified (WSL): fastapi 0.165.1 fails with opentelemetry-api 1.46.0 and returns 200 with 1.45.0.
+- Fix: added `opentelemetry-api!=1.46.0` to generated `requirements.txt` files and CI `pip install` lines. Only that release is excluded, so later fixed releases are picked up.
+- Apps generated earlier need that line added by hand.

@@ -122,7 +122,8 @@ def adapt_code(code: str, target: str) -> Tuple[str, List[str]]:
 
 
 def requirements(kind: str, target: str, code: str) -> List[str]:
-    reqs = ["fastapi" if target == LATEST else "fastapi==%s" % target, "uvicorn"]
+    # opentelemetry-api 1.46.0 breaks recent FastAPI (every request fails), so only that release is excluded
+    reqs = ["fastapi" if target == LATEST else "fastapi==%s" % target, "uvicorn", "opentelemetry-api!=1.46.0"]
     if "Form(" in code or "File(" in code or "UploadFile" in code:
         reqs.append("python-multipart")
     if "Jinja2Templates" in code:
